@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f8c">
+<title>MediBridge — Healthcare Without Barriers</title>
+<style>
+:root{--bg:#f4f8fa;--panel:#fff;--text:#153044;--muted:#607887;--teal:#087f8c;--teal2:#dff4f2;--navy:#12344a;--border:#dce7eb;--shadow:0 8px 28px #15304412}
+[data-theme="dark"]{--bg:#101d28;--panel:#192b38;--text:#edf6fa;--muted:#aec0ca;--teal:#55c5c5;--teal2:#203e47;--navy:#d9edf5;--border:#304653;--shadow:0 8px 28px #0004}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{height:70px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy);font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:var(--teal);color:white;display:grid;place-items:center;font-size:24px}
+.top-actions{display:flex;gap:8px}.small-btn,.primary,.secondary,.nav-btn{border:0;border-radius:10px;padding:10px 14px}.small-btn,.secondary{background:var(--teal2);color:var(--text)}.primary{background:var(--teal);color:white;font-weight:700}.primary:hover{filter:brightness(.94)}.secondary:hover,.small-btn:hover{filter:brightness(.96)}
+.layout{display:grid;grid-template-columns:245px 1fr;max-width:1440px;margin:auto;min-height:calc(100vh - 70px)}
+.sidebar{padding:25px 16px;border-right:1px solid var(--border);background:var(--panel)}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800;padding:8px 12px}
+.nav-btn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--muted);padding:12px;margin:3px 0}
+.nav-btn.active,.nav-btn:hover{background:var(--teal2);color:var(--teal);font-weight:700}
+.content{padding:34px 4%;max-width:1150px;width:100%;margin:0 auto}
+.eyebrow{color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.2;margin:7px 0 10px;color:var(--navy)}h2{font-size:22px;margin:0 0 8px;color:var(--navy)}h3{margin:0 0 7px;color:var(--navy)}
+p{color:var(--muted);margin:5px 0 14px}.hero{background:linear-gradient(115deg,var(--panel),var(--teal2));border:1px solid var(--border);border-radius:22px;padding:30px;margin-bottom:25px;box-shadow:var(--shadow)}
+.hero p{max-width:650px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.feature{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:21px;box-shadow:var(--shadow);min-height:160px;display:flex;flex-direction:column;align-items:flex-start}.feature .emoji{font-size:27px;margin-bottom:12px}.feature p{flex:1}.feature button{margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:23px;margin:18px 0;box-shadow:var(--shadow)}
+.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-weight:700;color:var(--text)}input,textarea,select{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal2)}textarea{min-height:100px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.notice{background:var(--teal2);border-left:4px solid var(--teal);padding:13px 15px;border-radius:8px;color:var(--text);margin:14px 0}.warning{background:#fff2df;border-left:4px solid #d58a20;padding:13px 15px;border-radius:8px;color:#69430e;margin:14px 0}
+[data-theme="dark"] .warning{background:#47351f;color:#ffe4b8}
+.hidden{display:none!important}.muted{color:var(--muted)}.result{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);padding:15px;border-radius:12px;margin-top:14px}
+.pictos{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:15px 0}.picto{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px 8px;color:var(--text);font-weight:700}.picto span{display:block;font-size:28px;margin-bottom:5px}.picto.selected{border:2px solid var(--teal);background:var(--teal2)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.mobile-menu{display:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border);position:sticky;top:70px;z-index:4}.nav-label{display:none}.nav-btn{white-space:nowrap;width:auto;margin:0;padding:9px 12px}.content{padding:24px 17px}.grid{grid-template-columns:1fr}.topbar{padding:0 16px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">✚</div><span>MediBridge</span></div>
+  <div class="top-actions">
+    <button class="small-btn" id="langBtn" aria-label="Switch language">हिन्दी</button>
+    <button class="small-btn" id="themeBtn" aria-label="Switch colour theme">☾</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-label">Workspace</div>
+  <button class="nav-btn active" data-page="home">⌂ <span data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</span></button>
+  <button class="nav-btn" data-page="symptoms">♡ <span data-en="Symptom guide" data-hi="लक्षण मार्गदर्शिका">Symptom guide</span></button>
+  <button class="nav-btn" data-page="medicine">▤ <span data-en="Medicine reader" data-hi="दवा पढ़ें">Medicine reader</span></button>
+  <button class="nav-btn" data-page="prescription">✎ <span data-en="Prescription reader" data-hi="पर्ची पढ़ें">Prescription reader</span></button>
+  <button class="nav-btn" data-page="readaloud">🔊 <span data-en="Read aloud" data-hi="ज़ोर से पढ़ें">Read aloud</span></button>
+  <button class="nav-btn" data-page="express">☻ <span data-en="Express yourself" data-hi="अपनी बात कहें">Express yourself</span></button>
+  <button class="nav-btn" data-page="about">ⓘ <span data-en="About" data-hi="हमारे बारे में">About</span></button>
+</aside>
+<main class="content">
+<section id="home" class="page">
+  <div class="hero">
+    <div class="eyebrow" data-en="Healthcare without barriers" data-hi="बिना रुकावट स्वास्थ्य सेवा">Healthcare without barriers</div>
+    <h1 data-en="Understand. Communicate. Feel supported." data-hi="समझें। संवाद करें। सहायता पाएँ।">Understand. Communicate. Feel supported.</h1>
+    <p data-en="A simple accessibility-focused health information prototype designed to make everyday medical information easier to understand and communicate." data-hi="यह स्वास्थ्य जानकारी को समझने और अपनी बात कहने में मदद करने के लिए बनाया गया एक सरल प्रोटोटाइप है।">A simple accessibility-focused health information prototype designed to make everyday medical information easier to understand and communicate.</p>
+    <button class="primary" onclick="showPage('symptoms')" data-en="Explore the tools →" data-hi="सुविधाएँ देखें →">Explore the tools →</button>
+  </div>
+  <h2 data-en="Your tools" data-hi="आपकी सुविधाएँ">Your tools</h2>
+  <p data-en="Choose a tool to get started." data-hi="शुरू करने के लिए कोई सुविधा चुनें।">Choose a tool to get started.</p>
+  <div class="grid">
+    <article class="feature"><div class="emoji">♡</div><h3 data-en="Symptom guide" data-hi="लक्षण मार्गदर्शिका">Symptom guide</h3><p data-en="Learn general information about symptoms and when to seek medical help." data-hi="लक्षणों के बारे में सामान्य जानकारी और डॉक्टर से कब मिलना चाहिए, जानें।">Learn general information about symptoms and when to seek medical help.</p><button class="secondary" onclick="showPage('symptoms')" data-en="Open guide" data-hi="खोलें">Open guide</button></article>
+    <article class="feature"><div class="emoji">▤</div><h3 data-en="Medicine reader" data-hi="दवा पढ़ें">Medicine reader</h3><p data-en="View a medicine label image and practise organising its information." data-hi="दवा के लेबल की जानकारी व्यवस्थित करने का अभ्यास करें।">View a medicine label image and practise organising its information.</p><button class="secondary" onclick="showPage('medicine')" data-en="Open reader" data-hi="खोलें">Open reader</button></article>
+    <article class="feature"><div class="emoji">✎</div><h3 data-en="Prescription reader" data-hi="पर्ची पढ़ें">Prescription reader</h3><p data-en="A demonstration space for making prescription details easier to review." data-hi="पर्ची की जानकारी को व्यवस्थित रूप से देखने का डेमो।">A demonstration space for making prescription details easier to review.</p><button class="secondary" onclick="showPage('prescription')" data-en="Open reader" data-hi="खोलें">Open reader</button></article>
+    <article class="feature"><div class="emoji">🔊</div><h3 data-en="Read aloud" data-hi="ज़ोर से पढ़ें">Read aloud</h3><p data-en="Listen to text using your device's built-in speech support." data-hi="अपने डिवाइस की आवाज़ सुविधा से टेक्स्ट सुनें।">Listen to text using your device's built-in speech support.</p><button class="secondary" onclick="showPage('readaloud')" data-en="Open tool" data-hi="खोलें">Open tool</button></article>
+    <article class="feature"><div class="emoji">☻</div><h3 data-en="Express yourself" data-hi="अपनी बात कहें">Express yourself</h3><p data-en="Use visual buttons to create a message and speak it aloud." data-hi="चित्रों वाले बटन से संदेश बनाएँ और उसे सुनाएँ।">Use visual buttons to create a message and speak it aloud.</p><button class="secondary" onclick="showPage('express')" data-en="Open board" data-hi="खोलें">Open board</button></article>
+  </div>
+</section>
+
+<section id="symptoms" class="page hidden">
+  <div class="eyebrow">MediBridge / Guide</div><h1 data-en="Symptom guide" data-hi="लक्षण मार्गदर्शिका">Symptom guide</h1>
+  <p data-en="Share a symptom to see general information and sensible next steps. This tool does not diagnose." data-hi="सामान्य जानकारी और अगले कदम जानने के लिए लक्षण चुनें। यह निदान नहीं करता।">Share a symptom to see general information and sensible next steps. This tool does not diagnose.</p>
+  <div class="card">
+    <div class="field"><label for="symptom" data-en="What are you experiencing?" data-hi="आपको क्या परेशानी है?">What are you experiencing?</label>
+      <select id="symptom"><option value="">Choose a symptom</option><option value="headache">Headache</option><option value="fever">Fever</option><option value="cough">Cough</option><option value="stomach">Stomach discomfort</option><option value="other">Something else</option></select></div>
+    <div class="field"><label for="duration" data-en="How long has it been happening?" data-hi="यह कब से हो रहा है?">How long has it been happening?</label><select id="duration"><option>Today</option><option>1–3 days</option><option>More than 3 days</option><option>Not sure</option></select></div>
+    <button class="primary" id="symptomBtn" data-en="Show general guidance" data-hi="सामान्य जानकारी दिखाएँ">Show general guidance</button>
+    <div id="symptomResult" class="result hidden" aria-live="polite"></div>
+  </div>
+  <div class="warning" data-en="Seek urgent medical help for severe difficulty breathing, chest pain, fainting, sudden confusion, severe allergic reaction, or any rapidly worsening or alarming symptom. If you think someone is in immediate danger, contact local emergency services." data-hi="साँस लेने में गंभीर कठिनाई, सीने में दर्द, बेहोशी, अचानक भ्रम, गंभीर एलर्जी या तेजी से बिगड़ते लक्षणों में तुरंत चिकित्सा सहायता लें।">Seek urgent medical help for severe difficulty breathing, chest pain, fainting, sudden confusion, severe allergic reaction, or any rapidly worsening or alarming symptom. If you think someone is in immediate danger, contact local emergency services.</div>
+</section>
+
+<section id="medicine" class="page hidden">
+  <div class="eyebrow">MediBridge / Reader</div><h1 data-en="Medicine label reader" data-hi="दवा का लेबल पढ़ें">Medicine label reader</h1>
+  <p data-en="Upload a label image to preview it. This prototype does not perform OCR yet; enter sample text below to see how information can be organised." data-hi="लेबल की तस्वीर देखें। इस प्रोटोटाइप में अभी OCR नहीं है; जानकारी व्यवस्थित करने के लिए नीचे टेक्स्ट लिखें।">Upload a label image to preview it. This prototype does not perform OCR yet; enter sample text below to see how information can be organised.</p>
+  <div class="card">
+    <div class="field"><label for="medImage" data-en="Choose label image" data-hi="लेबल की तस्वीर चुनें">Choose label image</label><input id="medImage" type="file" accept="image/*"></div><img id="medPreview" class="hidden" alt="Uploaded medicine label preview" style="max-width:100%;max-height:260px;border-radius:12px">
+    <div class="field"><label for="medText" data-en="Paste or type label text" data-hi="लेबल का टेक्स्ट लिखें">Paste or type label text</label><textarea id="medText" placeholder="Example: Product name, strength, expiry date, storage instructions..."></textarea></div>
+    <button class="primary" id="medOrganise" data-en="Organise information" data-hi="जानकारी व्यवस्थित करें">Organise information</button>
+    <div id="medResult" class="result hidden" aria-live="polite"></div>
+  </div>
+  <div class="notice" data-en="Always verify the medicine name, strength, dose and expiry with the original packaging and a pharmacist or doctor. Never take medicine based only on an automated reading." data-hi="दवा का नाम, मात्रा और एक्सपायरी मूल पैकिंग तथा फार्मासिस्ट या डॉक्टर से जाँचें। केवल स्वचालित रीडिंग के आधार पर दवा न लें।">Always verify the medicine name, strength, dose and expiry with the original packaging and a pharmacist or doctor. Never take medicine based only on an automated reading.</div>
+</section>
+
+<section id="prescription" class="page hidden">
+  <div class="eyebrow">MediBridge / Reader</div><h1 data-en="Prescription reader" data-hi="डॉक्टर की पर्ची पढ़ें">Prescription reader</h1>
+  <p data-en="Upload a prescription image for preview and type any clearly readable text. No handwriting recognition is performed in this demo." data-hi="पर्ची की तस्वीर देखें और जो टेक्स्ट साफ़ पढ़ा जा सकता है उसे लिखें। इस डेमो में लिखावट की पहचान नहीं होती।">Upload a prescription image for preview and type any clearly readable text. No handwriting recognition is performed in this demo.</p>
+  <div class="card">
+    <div class="field"><label for="rxImage" data-en="Choose prescription image" data-hi="पर्ची की तस्वीर चुनें">Choose prescription image</label><input id="rxImage" type="file" accept="image/*"></div><img id="rxPreview" class="hidden" alt="Uploaded prescription preview" style="max-width:100%;max-height:260px;border-radius:12px">
+    <div class="field"><label for="rxText" data-en="Enter only text you can read clearly" data-hi="केवल साफ़ पढ़ा जा सकने वाला टेक्स्ट लिखें">Enter only text you can read clearly</label><textarea id="rxText" placeholder="Type clearly readable prescription text here..."></textarea></div>
+    <button class="primary" id="rxOrganise" data-en="Format readable text" data-hi="टेक्स्ट व्यवस्थित करें">Format readable text</button><div id="rxResult" class="result hidden" aria-live="polite"></div>
+  </div>
+  <div class="warning" data-en="Never guess an unclear medicine name or dosage. Confirm every prescription instruction with the prescribing doctor or pharmacist before acting on it." data-hi="अस्पष्ट दवा का नाम या मात्रा अनुमान से न लिखें। कोई कदम उठाने से पहले डॉक्टर या फार्मासिस्ट से पुष्टि करें।">Never guess an unclear medicine name or dosage. Confirm every prescription instruction with the prescribing doctor or pharmacist before acting on it.</div>
+</section>
+
+<section id="readaloud" class="page hidden">
+  <div class="eyebrow">MediBridge / Accessibility</div><h1 data-en="Read aloud" data-hi="ज़ोर से पढ़ें">Read aloud</h1>
+  <p data-en="Turn typed or pasted text into speech using your browser's built-in speech engine." data-hi="ब्राउज़र की आवाज़ सुविधा से लिखे हुए टेक्स्ट को सुनें।">Turn typed or pasted text into speech using your browser's built-in speech engine.</p>
+  <div class="card">
+    <div class="field"><label for="speechText" data-en="Text to read" data-hi="पढ़ने के लिए टेक्स्ट">Text to read</label><textarea id="speechText" placeholder="Type or paste text here..."></textarea></div>
+    <div class="row"><div class="field"><label for="speechLang" data-en="Voice language" data-hi="आवाज़ की भाषा">Voice language</label><select id="speechLang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></div><div class="field"><label for="speechRate" data-en="Speaking speed" data-hi="बोलने की गति">Speaking speed</label><select id="speechRate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></div></div>
+    <div class="row"><button class="primary" id="speakBtn" data-en="▶ Play" data-hi="▶ चलाएँ">▶ Play</button><button class="secondary" id="pauseBtn" data-en="Ⅱ Pause / resume" data-hi="Ⅱ रोकें / जारी रखें">Ⅱ Pause / resume</button><button class="secondary" id="stopBtn" data-en="■ Stop" data-hi="■ बंद करें">■ Stop</button></div><p id="speechStatus" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="express" class="page hidden">
+  <div class="eyebrow">MediBridge / Communication</div><h1 data-en="Express yourself" data-hi="अपनी बात कहें">Express yourself</h1>
+  <p data-en="Tap the buttons to build a message. You can edit it and ask your device to speak it." data-hi="संदेश बनाने के लिए बटन दबाएँ। आप उसे बदल सकते हैं और डिवाइस से बुलवा सकते हैं।">Tap the buttons to build a message. You can edit it and ask your device to speak it.</p>
+  <div class="card">
+    <h3 data-en="Quick messages" data-hi="तुरंत संदेश">Quick messages</h3>
+    <div class="pictos" id="pictos">
+      <button class="picto" data-message="I need help"><span>🆘</span>I need help</button>
+      <button class="picto" data-message="I am in pain"><span>🤕</span>I am in pain</button>
+      <button class="picto" data-message="I need water"><span>💧</span>I need water</button>
+      <button class="picto" data-message="I feel unwell"><span>🤒</span>I feel unwell</button>
+      <button class="picto" data-message="Please call my family"><span>📞</span>Call my family</button>
+      <button class="picto" data-message="I do not understand"><span>❓</span>I don't understand</button>
+      <button class="picto" data-message="Please speak slowly"><span>🐢</span>Speak slowly</button>
+      <button class="picto" data-message="I need a break"><span>⏸️</span>I need a break</button>
+    </div>
+    <div class="field"><label for="messageText" data-en="Your message" data-hi="आपका संदेश">Your message</label><textarea id="messageText" placeholder="Your selected messages will appear here..."></textarea></div>
+    <div class="row"><button class="primary" id="sayMessage" data-en="🔊 Speak message" data-hi="🔊 संदेश सुनाएँ">🔊 Speak message</button><button class="secondary" id="clearMessage" data-en="Clear" data-hi="मिटाएँ">Clear</button></div>
+  </div>
+  <div class="notice" data-en="This communication board is a support tool. It does not replace emergency services or a person's preferred communication method." data-hi="यह संचार बोर्ड एक सहायक सुविधा है। यह आपातकालीन सेवाओं या व्यक्ति के पसंदीदा संचार तरीके का विकल्प नहीं है।">This communication board is a support tool. It does not replace emergency services or a person's preferred communication method.</div>
+</section>
+
+<section id="about" class="page hidden">
+  <div class="eyebrow">MediBridge / About</div><h1 data-en="Healthcare without barriers." data-hi="बिना रुकावट स्वास्थ्य सेवा।">Healthcare without barriers.</h1>
+  <div class="card"><h2 data-en="Our mission" data-hi="हमारा उद्देश्य">Our mission</h2><p data-en="MediBridge is a student-built prototype exploring how digital tools can make health information easier to understand and help people communicate their needs, regardless of language or communication ability." data-hi="MediBridge एक छात्र-निर्मित प्रोटोटाइप है। इसका उद्देश्य डिजिटल साधनों से स्वास्थ्य जानकारी को समझना और अपनी ज़रूरतें बताना आसान बनाना है।">MediBridge is a student-built prototype exploring how digital tools can make health information easier to understand and help people communicate their needs, regardless of language or communication ability.</p><h3 data-en="Important limitations" data-hi="महत्वपूर्ण सीमाएँ">Important limitations</h3><ul><li data-en="This is an educational prototype, not a medical device or healthcare provider." data-hi="यह शैक्षिक प्रोटोटाइप है, चिकित्सा उपकरण या स्वास्थ्य सेवा प्रदाता नहीं।">This is an educational prototype, not a medical device or healthcare provider.</li><li data-en="It does not diagnose conditions or recommend treatment." data-hi="यह बीमारी का निदान या इलाज की सलाह नहीं देता।">It does not diagnose conditions or recommend treatment.</li><li data-en="Uploaded images stay in this browser session; no server upload is implemented." data-hi="अपलोड की गई तस्वीरें इसी ब्राउज़र सत्र में रहती हैं; सर्वर पर अपलोड की सुविधा नहीं है।">Uploaded images stay in this browser session; no server upload is implemented.</li><li data-en="Do not enter real personal medical information into this prototype." data-hi="इस प्रोटोटाइप में वास्तविक निजी चिकित्सा जानकारी न डालें।">Do not enter real personal medical information into this prototype.</li></ul></div>
+</section>
+<footer>© 2026 MediBridge · Student prototype · Not a substitute for professional medical care</footer>
+</main>
+</div>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+let language='en';
+const translations={
+  hi:{'Choose a symptom':'लक्षण चुनें','Headache':'सिरदर्द','Fever':'बुखार','Cough':'खाँसी','Stomach discomfort':'पेट में परेशानी','Something else':'कुछ और','Today':'आज','1–3 days':'1–3 दिन','More than 3 days':'3 दिन से अधिक','Not sure':'पता नहीं','Slow':'धीमा','Normal':'सामान्य','Fast':'तेज़'}
+};
+function setLanguage(lang){language=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-hi]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('langBtn').textContent=lang==='en'?'हिन्दी':'English';document.querySelectorAll('option').forEach(o=>{if(o.dataset.original===undefined)o.dataset.original=o.textContent;if(lang==='hi'&&translations.hi[o.dataset.original])o.textContent=translations.hi[o.dataset.original];else o.textContent=o.dataset.original;});}
+document.getElementById('langBtn').addEventListener('click',()=>setLanguage(language==='en'?'hi':'en'));
+document.getElementById('themeBtn').addEventListener('click',()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('themeBtn').textContent=dark?'☀':'☾';});
+document.getElementById('symptomBtn').addEventListener('click',()=>{
+ const s=document.getElementById('symptom').value,d=document.getElementById('duration').value,r=document.getElementById('symptomResult');
+ const guidance={
+ headache:'Headaches can have many causes, including stress, dehydration, lack of sleep or illness. Rest somewhere comfortable and drink water if you can. Seek medical advice if it is severe, unusual, persistent or worrying.',
+ fever:'Fever can occur when the body responds to an infection or another condition. Rest, drink fluids if able, and monitor how you feel. Ask a healthcare professional for advice, especially if the fever is persistent or you feel very unwell.',
+ cough:'Coughs can occur with common infections, allergies or irritation. Avoid smoke and stay hydrated. Seek medical advice if it persists, worsens or concerns you.',
+ stomach:'Stomach discomfort can have many causes. Notice where it is, when it started and whether other symptoms are present. Seek medical advice for severe, persistent or worsening pain.',
+ other:'There are many possible explanations for symptoms. Write down what you notice, when it began and what makes it better or worse, then discuss it with a healthcare professional.'
+ };
+ if(!s){r.textContent='Please choose a symptom first.';}else{r.textContent=guidance[s]+'\n\nDuration selected: '+d+'. This is general information, not a diagnosis. A qualified healthcare professional can assess your situation.';}
+ r.classList.remove('hidden');
+});
+function previewFile(input,img){input.addEventListener('change',()=>{const file=input.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file);img.src=url;img.classList.remove('hidden');});}
+previewFile(document.getElementById('medImage'),document.getElementById('medPreview'));
+previewFile(document.getElementById('rxImage'),document.getElementById('rxPreview'));
+document.getElementById('medOrganise').addEventListener('click',()=>{const t=document.getElementById('medText').value.trim(),r=document.getElementById('medResult');r.textContent=t?'LABEL TEXT (unverified demo)\n\n'+t+'\n\nPlease verify every detail against the original package and with a pharmacist or doctor.':'Enter some sample label text first.';r.classList.remove('hidden');});
+document.getElementById('rxOrganise').addEventListener('click',()=>{const t=document.getElementById('rxText').value.trim(),r=document.getElementById('rxResult');r.textContent=t?'READABLE TEXT (not verified)\n\n'+t+'\n\nUnclear words and doses must not be guessed. Confirm with the prescriber or pharmacist.':'Enter only text you can read clearly first.';r.classList.remove('hidden');});
+function speak(text,lang='en-IN',rate=1){if(!('speechSynthesis'in window)){alert('Speech playback is not supported by this browser.');return;}if(!text.trim()){alert('Please enter some text first.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;speechSynthesis.speak(u);}
+document.getElementById('speakBtn').addEventListener('click',()=>speak(document.getElementById('speechText').value,document.getElementById('speechLang').value,Number(document.getElementById('speechRate').value)));
+document.getElementById('pauseBtn').addEventListener('click',()=>{if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();});
+document.getElementById('stopBtn').addEventListener('click',()=>speechSynthesis.cancel());
+document.getElementById('pictos').addEventListener('click',e=>{const b=e.target.closest('button[data-message]');if(!b)return;b.classList.toggle('selected');const box=document.getElementById('messageText'),msg=b.dataset.message;if(b.classList.contains('selected'))box.value+=(box.value?', ':'')+msg;else box.value=box.value.split(', ').filter(x=>x!==msg).join(', ');});
+document.getElementById('sayMessage').addEventListener('click',()=>speak(document.getElementById('messageText').value,language==='hi'?'hi-IN':'en-IN'));
+document.getElementById('clearMessage').addEventListener('click',()=>{document.getElementById('messageText').value='';document.querySelectorAll('.picto.selected').forEach(b=>b.classList.remove('selected'));});
+</script>
+</body>
+</html>
